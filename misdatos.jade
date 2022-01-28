@@ -1,0 +1,122 @@
+extends ./template.jade
+
+block content
+  //.container(ng-controller="misDatosController",ng-init="loadData()")
+  div.container(ng-controller="misDatosController",ng-init="loadData()")              
+    h3 {{locale['mis_datos_title']}}
+    hr
+    div.row
+      div.col-sm-12.col-md-8
+        .panel.panel-default
+          .panel-heading {{locale['mis_datos_datos_personales']}}
+          .panel-body
+            dl.dl-horizontal
+              dt {{locale['misdatos_nombre']}}
+              dd {{cliente.name}}
+              dt {{locale['misdatos_dni']}}
+              dd {{cliente.dni}}
+              dt {{locale['misdatos_iban']}}
+              dd {{cliente.datosBancarios}}
+            hr
+            dl.dl-horizontal
+              dt {{locale['misdatos_telefonos']}}
+              dd {{cliente.telefonos}}
+              dt {{locale['misdatos_mails']}}
+              dd {{cliente.mail}} 
+                    
+      div.col-sm-12.col-md-4
+        .panel.panel-default
+          .panel-heading {{locale['misdatos_direcciones']}}
+          .panel-body
+            address
+              strong {{locale['misdatos_dfact']}}
+              br
+              | {{cliente.direccionFacturacion.calle}}
+              br
+              | {{cliente.direccionFacturacion.codigoPostal}} {{cliente.direccionFacturacion.localidad}}, 
+              br
+              | {{cliente.direccionFacturacion.provincia}} ( {{cliente.direccionFacturacion.pais}} )
+              br
+              
+              
+    div.row
+      div.col-sm-12.col-md-8
+        h3 {{locale['misdatos_contratados']}}                
+        hr
+        .row
+            div.col-sm-12
+              .panel.panel-default
+                .panel-heading {{locale['misdatos_paquetes']}}
+                .panel-body 
+                    .info-paquete(ng-repeat="item in cliente.paquetes")
+                        span.pnombre(class="font-weight-bold") {{item.nombre}}
+                        span.contratos(ng-repeat="serv in item.servicios")
+                          |  - {{serv}}
+                        br
+                        address  
+                          | {{item.direccion.calle}}
+                          br
+                          | {{item.direccion.codigoPostal}} {{item.direccion.localidad}}, {{item.direccion.provincia}} ( {{item.direccion.pais}} )
+                        div.suspensiones(ng-show="item.enableSuspension" )
+                            button.btnRedSuspesion(ng-show="item.suspensionesDTO== null || item.suspensionesDTO.length==0", class="btn btn-warning", ng-click="altaSuspension(item)") {{locale['misdatos_solicitar_suspension']}}
+                            span.info-suspension
+                            div.info-suspension(ng-show="item.suspensionesDTO!= null && item.suspensionesDTO.length>0", ng-repeat="sus in item.suspensionesDTO")
+                              div(ng-show="sus.activa",class="alert alert-danger",role="alert")
+                                | {{locale['misdatos_suspension_en_curso']}} {{sus.fechaInicio}}  
+                                span(ng-show="sus.fechaFin != null && sus.fechaFin.length>0")
+                                  | {{locale['misdatos_suspension_con_fin']}} {{sus.fechaFin}}
+                                span(ng-show="sus.fechaFin == null || sus.fechaFin.trim().length == 0")
+                                  | {{locale['misdatos_suspension_sin_fin']}}
+                              div(ng-hide="sus.activa",class=" alert alert-warning",role="alert")
+                                | {{locale['misdatos_suspension_prevista']}} {{sus.fechaInicio}}  
+                                span(ng-show="sus.fechaFin != null && sus.fechaFin.length>0")
+                                  | {{locale['misdatos_suspension_con_fin']}} {{sus.fechaFin}}
+                                span(ng-show="sus.fechaFin == null || sus.fechaFin.trim().length == 0")
+                                  | {{locale['misdatos_suspension_sin_fin']}}
+                          
+
+      div.col-sm-12.col-md-4
+        h3 {{locale['misdatos_micuenta']}}
+        hr
+        .panel.panel-default
+          .panel-heading {{locale['misdatos_passwd_cambiar']}}
+          .panel-body
+            div.request-loading(ng-show="loading") 
+              i.fa.fa-refresh.fa-spin.fs-5
+            form(lang="{{locale.id}}", ng-hide="loading") 
+              div.alert.alert-info(role="alert", ng-show="info != null && info.trim().length>0") {{info}}
+              div.alert.alert-warning(role="alert", ng-show="message.length>0")
+                ul.errors(ng-repeat="item in message") 
+                  li {{item}}
+              .form-group
+                input#passwordOld.form-control(ng-model="passwdold",type="password",placeholder="{{locale['misdatos_passwd_actual']}}")
+              .form-group
+                input#password.form-control(ng-model="passwd",type="password",placeholder="{{locale['misdatos_passwd_nueva']}}")
+              .form-group
+                input#passwordRepe.form-control(ng-model="passwdre",type="password",placeholder="{{locale['misdatos_passwd_repe']}}")
+              button.btn.btn-primary.btn-block(type="submit",ng-click="updatePasswd()") {{locale['btn_modificar']}}
+
+        hr(ng-show="cliente.puedeAsociarTarjeta || cliente.puedeModificarTarjeta || cliente.puedeDesvincularTarjeta")
+        .panel.panel-default(ng-show="cliente.puedeAsociarTarjeta || cliente.puedeModificarTarjeta || cliente.puedeDesvincularTarjeta")
+          .panel-heading {{locale['misdatos_pago_con_tarjeta']}}
+          .panel-body
+            
+            div.request-loading(ng-show="loading") 
+              i.fa.fa-refresh.fa-spin.fs-5
+            
+            form#formVincularTarjeta(lang="{{locale.id}}", ng-hide="loading", method="POST", ng-show="cliente.puedeAsociarTarjeta || cliente.puedeModificarTarjeta")
+              input(ng-repeat="item in datosVincularTarjeta.params", type='hidden', name='{{item.key}}', value='{{item.value}}')
+              
+              label(for="checkEnviar" ng-show="valicion_pago_tarjeta === true")
+                input#checkEnviar(ng-model="checkedEnviar" type="checkbox")
+                span(ng-bind-html="locale['texto_valicion_pago_tarjeta']")
+              
+              button.btn.btn-primary.btn-block(ng-disabled="!checkedEnviar", ng-show="cliente.puedeAsociarTarjeta", type="submit", ng-click="vincularTarjeta()") {{locale['misdatos_asociar_tarjeta']}}
+              button.btn.btn-primary.btn-block(ng-disabled="!checkedEnviar", ng-show="cliente.puedeModificarTarjeta", type="submit", ng-click="vincularTarjeta()") {{locale['misdatos_actualizar_tarjeta']}}
+            
+            hr(ng-show="cliente.puedeDesvincularTarjeta || (infoDesvincularTarjeta != null && infoDesvincularTarjeta.trim().length > 0)")
+            div.request-loading(ng-show="loadingDesvincularTarjeta") 
+              i.fa.fa-refresh.fa-spin.fs-5
+            div.alert.alert-info(role="alert", ng-hide="loadingDesvincularTarjeta", ng-show="cliente.puedeDesvincularTarjeta && infoDesvincularTarjeta != null && infoDesvincularTarjeta.trim().length > 0") {{infoDesvincularTarjeta}}
+            form(lang="{{locale.id}}", ng-hide="loadingDesvincularTarjeta && !cliente.puedeDesvincularTarjeta", ng-show="cliente.puedeDesvincularTarjeta")
+              button.btn.btn-primary.btn-block(type="submit", ng-click="desvincularTarjeta()") {{locale['misdatos_desvincular_tarjeta']}}

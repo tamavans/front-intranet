@@ -1,0 +1,62 @@
+extends ./template.jade
+
+block menu
+  div.page-header.container-fluid
+    h1.page-title 
+      div.logo-empresa &nbsp;
+      | {{nombre_empresa}} 
+      small {{locale['area_cliente']}}
+      
+      div.btn-group.navbar-btn.navbar-right
+        button.btn.btn-default.dropdown-toggle(type="button", data-toggle="dropdown", aria-haspopup="true", aria-expanded="false") {{locale.id}}
+          span.caret
+        ul.dropdown-menu
+          li: a(ng-click="localeHandle('ES')") ES
+          li: a(ng-click="localeHandle('EN')") EN
+          li: a(ng-click="localeHandle('CA')") CA
+          
+block content
+    div.row
+      div.col-sm-8
+        div#bienvenido.well.text-center(ng-controller="recoveryCtrl")
+          h3 {{locale.bienvenido}}
+          p {{locale.bienvenido_texto}}
+          button.btn.btn-default(type="submit", ng-click="mostrarFormularioSolicitud()", ng-hide="visible") {{locale.solicitar_acceso}}
+          div.text-left.animacion(ng-show="info")
+            div.alert.alert-info
+              p {{locale.recovery_info}}
+          div.text-left.animacion(ng-show="visible && !info")
+            p 
+              b {{locale.recovery_title}}
+            div.panel.panel-default
+              div.panel-body(ng-hide="loading")
+                form.form-gossan( name="recForm",lang="{{locale.id}}")
+                  div.alert.alert-warning(role="alert", ng-message-exp="fail",  ng-show="messages != null && messages.length>0") 
+                    ul.errors(ng-repeat="item in messages") 
+                      li {{item}}
+                  input#dni.form-control(placeholder="{{locale.recovery_dni}}",autofocus,ng-model="dni",ng-trim="true", maxlength="20")
+                  .input-group
+                    span.input-group-addon @
+                    input#mail.form-control(placeholder="{{locale.recovery_mail}}",autofocus,ng-model="mail",ng-trim="true", maxlength="200")
+                  p.visible-xs {{locale.recovery_ccc}}
+                  input#ccc.form-control(placeholder="{{locale.recovery_ccc}}",autofocus,ng-model="ccc",ng-trim="true", maxlength="4")
+                  .input-group
+                    span.input-group-addon €
+                    input#importe.form-control(placeholder="{{locale.recovery_imp}}",autofocus,ng-model="imp",ng-trim="true", maxlength="20")
+                  button.btn.btn-primary.btn-block(type="submit",ng-click="recoveryMail()") {{locale['recovery_btn_solicitar']}}
+              div.panel-body(ng-show="loading")
+                div.request-loading 
+                  i.fa.fa-refresh.fa-spin.fs-5
+    
+      div.col-sm-4
+        div.form-signin
+          div.panel.panel-default.span4.offset4
+            div.panel-heading {{locale.incio_sesion}}
+            div.panel-body(ng-controller="loginCtrl")
+              form.form-gossan(ng-hide="loading",lang="{{locale.id}}")
+                div.alert.alert-warning(role="alert", ng-message-exp="fail",  ng-show="message != null && message.trim().length>0") {{message}}
+                input#user.form-control(placeholder="{{locale.login_usuario}}",autofocus,ng-model="user", maxlength="200")
+                input#password.form-control(type="password",placeholder="{{locale.login_pass}}",ng-model="pass", maxlength="20" )
+                button.btn.btn-primary.btn-block(type="submit",ng-click="login()") {{locale.login_boton}}
+              div.request-loading(ng-show="loading")
+                  i.fa.fa-refresh.fa-spin.fs-5

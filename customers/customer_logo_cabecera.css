@@ -1,0 +1,39 @@
+.page-header {
+    padding-bottom: 9px;
+    margin: 0px 0 20px;
+    border-bottom: 1px solid #eee;
+    background: url(../img/logotipo.png);
+    padding: 39px 50px 10px 50px;
+    background-repeat: no-repeat;
+    background-position-x: 45px;
+    background-position-y: 10px;
+}
+
+.page-title > .ng-binding {
+    margin-left: 269px;
+}
+
+.page-title > .btn-group {
+    margin-right: 25px;
+}
+
+.navbar.navbar-default{
+    padding-bottom: 9px;
+    margin: 0px 0 20px;
+    border-bottom: 1px solid #eee;
+    background: url(../img/logotipo.png);
+    padding: 115px 50px 10px 50px;
+    background-repeat: no-repeat;
+    background-position-x: 50%;
+    border: 0px;
+}
+
+body .container-fluid {
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+    background-color: #f8f8f8;
+    border-radius: 4px;
+    border: 1px solid #e7e7e7;
+}

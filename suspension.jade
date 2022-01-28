@@ -1,0 +1,69 @@
+extends ./template.jade
+
+block content
+
+  div.container(ng-controller="suspensionController",ng-init="loadData()")
+    h3 {{locale['suspension_title']}}
+    hr
+    
+    form
+      div.from-row(ng-show="messages != null")
+        div.form-group.col-md-12
+          div(ng-repeat="sms in messages", class=" alert alert-warning",role="alert")
+            | {{sms}}              
+      div.form-row
+        div.form-group.col-md-6
+          label(for="smesInicio") {{locale['suspension_mes_ini']}}
+          select.form-control(id="smesInicio", ng-model="suspension.mesInicio", ng-change="handleMesInicio()")
+            option(value=1, ng-selected="suspension.mesInicio == 1") {{locale['gen_mes_01']}} 
+            option(value=2, ng-selected="suspension.mesInicio == 2") {{locale['gen_mes_02']}}  
+            option(value=3, ng-selected="suspension.mesInicio == 3") {{locale['gen_mes_03']}} 
+            option(value=4, ng-selected="suspension.mesInicio == 4") {{locale['gen_mes_04']}} 
+            option(value=5, ng-selected="suspension.mesInicio == 5") {{locale['gen_mes_05']}} 
+            option(value=6, ng-selected="suspension.mesInicio == 6") {{locale['gen_mes_06']}}  
+            option(value=7, ng-selected="suspension.mesInicio == 7") {{locale['gen_mes_07']}} 
+            option(value=8, ng-selected="suspension.mesInicio == 8") {{locale['gen_mes_08']}} 
+            option(value=9, ng-selected="suspension.mesInicio == 9") {{locale['gen_mes_09']}} 
+            option(value=10, ng-selected="suspension.mesInicio == 10") {{locale['gen_mes_10']}}  
+            option(value=11, ng-selected="suspension.mesInicio == 11") {{locale['gen_mes_11']}} 
+            option(value=12, ng-selected="suspension.mesInicio == 12") {{locale['gen_mes_12']}} 
+        div.form-group.col-md-6
+          label(for="sanioInicio") {{locale['suspension_anio_ini']}}
+          select.form-control(id="sanioInicio", ng-model="suspension.anioInicio")
+            option(ng-repeat="yyyy in anios", value="{{yyyy}}") {{yyyy}}
+            
+      div.form-row
+        div.form-group.col-md-6
+          label(for="smesFin") {{locale['suspension_mes_fin']}}
+          select.form-control(id="smesFin", ng-model="suspension.mesFin",  ng-change="handleMesFin()")
+            option(value="")
+            option(value=1, ng-selected="suspension.mesFin == 1") {{locale['gen_mes_01']}} 
+            option(value=2, ng-selected="suspension.mesFin == 2") {{locale['gen_mes_02']}}  
+            option(value=3, ng-selected="suspension.mesFin == 3") {{locale['gen_mes_03']}} 
+            option(value=4, ng-selected="suspension.mesFin == 4") {{locale['gen_mes_04']}} 
+            option(value=5, ng-selected="suspension.mesFin == 5") {{locale['gen_mes_05']}} 
+            option(value=6, ng-selected="suspension.mesFin == 6") {{locale['gen_mes_06']}}  
+            option(value=7, ng-selected="suspension.mesFin == 7") {{locale['gen_mes_07']}} 
+            option(value=8, ng-selected="suspension.mesFin == 8") {{locale['gen_mes_08']}} 
+            option(value=9, ng-selected="suspension.mesFin == 9") {{locale['gen_mes_09']}} 
+            option(value=10, ng-selected="suspension.mesFin == 10") {{locale['gen_mes_10']}}  
+            option(value=11, ng-selected="suspension.mesFin == 11") {{locale['gen_mes_11']}} 
+            option(value=12, ng-selected="suspension.mesFin == 12") {{locale['gen_mes_12']}} 
+        div.form-group.col-md-6
+          label(for="sanioFin") {{locale['suspension_anio_fin']}}
+          select.form-control(id="sanioFin", ng-model="suspension.anioFin", ng-show="suspension.anioFin != null && suspension.anioFin.trim().length>0")
+            option(ng-repeat="yyyy in anios", value="{{yyyy}}") {{yyyy}}
+          div(class=" alert alert-warning",role="alert",ng-show="suspension.anioFin ==null || suspension.anioFin.trim().length==0")
+            | {{locale['misdatos_suspension_sin_fin']}}
+            
+      div.form-row
+        div.form-group.col-xs-12(ng-hide="loading") 
+          button.btnAltaSuspesion(class="btn btn-info col-xs-12", ng-click="enviarSolicitud()") {{locale['misdatos_solicitar_suspension']}}
+        div.form-group.col-xs-12(ng-show="loading")
+          div.request-loading 
+            i.fa.fa-refresh.fa-spin.fs-5
+      
+                  
+            
+            
+                

@@ -1,0 +1,23 @@
+extends ./template.jade
+
+block content
+  div.row.vertical-center(ng-controller="homeController",ng-init="loadData()")
+    div.col-sm-12.col-md-4  
+      div.thumbnail.gos-thumbnail.text-center
+        i.fs-6.fa.fa-cogs.us-home-profile
+        h3 {{locale['menu_perfil']}}
+        p {{locale['home_perfil']}}
+        a.btn.btn-primary(href="misdatos.html", role="button", target="_self") {{locale['home_btn_perfil']}}
+    div.col-sm-12.col-md-4  
+      div.thumbnail.gos-thumbnail.text-center  
+        i.fa.fa-file-pdf-o.fs-6.us-home-facturas
+        h3 {{locale['menu_facturas']}}
+        p {{locale['home_facturas']}}
+        a.btn.btn-primary(href="facturas.html", role="button", target="_self") {{locale['home_btn_facturas']}}
+    div.col-sm-12.col-md-4  
+      div.thumbnail.gos-thumbnail.text-center(class="{{tienellamadas}}")
+        i.fa.fa-phone-square.fs-6.us-home-llamadas
+        h3 {{locale['menu_consumo']}}
+        p {{locale['home_comsumo']}}
+        a.btn.btn-primary(href="llamadas.html", role="button",class="{{tienellamadas}}", target="_self")  {{locale['home_btn_llamadas']}}
+        

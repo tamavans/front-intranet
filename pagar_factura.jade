@@ -1,0 +1,41 @@
+extends ./template.jade
+
+block content
+  div.gos-div-content(ng-controller="pagoFacturaController",ng-init="loadData()")
+    h3 {{locale['pago_factura_title']}} : 
+      small {{factura.numFactura}}
+    hr
+    div.row
+      div.col-sm-12
+        .panel.panel-default
+          .panel-heading  {{locale['pago_factura_detalle']}} 
+          .panel-body
+            table.table.table-striped(class="gos-data-table")
+              thead
+                tr
+                  th {{locale['pago_factura_concepto']}}
+                  th {{locale['pago_factura_unidades']}}
+                  th {{locale['pago_factura_importe']}}
+              tbody
+                tr(ng-repeat="item in factura.conceptos")
+                  td {{item.nombre}}
+                  td {{item.cantidad}}
+                  td {{item.importe}}
+                tr
+                  td: em {{locale['pago_factura_impuesto']}}
+                  td
+                  td: em {{factura.impuesto}}
+                tr
+                  td: strong {{locale['pago_factura_total']}}          
+                  td
+                  td: strong {{factura.total}}
+    
+    form(name="from",method="POST")
+      input(ng-repeat="item in factura.datosPago.params", type='hidden', name='{{item.key}}', value='{{item.value}}')
+      // input(type='submit', value="{{locale['pago_factura_pagar']}}").button.btn.btn-primary.btn-block
+    
+    label(for="checkEnviar" ng-show="valicion_pago_tarjeta === true")
+      input#checkEnviar(ng-model="checkedEnviar" type="checkbox")
+      span(ng-bind-html="locale['texto_valicion_pago_tarjeta']")
+    
+    button#btoEnviar.btn.btn-primary.btn-block(ng-disabled="!checkedEnviar" type="button",ng-click="enviar()") {{locale['pago_factura_pagar']}}

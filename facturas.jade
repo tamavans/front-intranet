@@ -1,0 +1,36 @@
+extends ./template.jade
+
+block content
+  div.gos-div-content(ng-controller="facturasController",ng-init="loadData()")
+    table.table.table-striped(class="gos-data-table")
+      thead
+        tr
+          th {{locale['factura_numero']}}
+          th {{locale['factura_total']}}
+          th {{locale['factura_fecha']}}
+          th.hidden-xs.columna-estado {{locale['factura_estado']}}
+          th
+          th #
+      tbody
+        tr(ng-repeat="item in list")
+          td {{item.numFactura}}
+          td {{item.total}}
+          td.hidden-xs {{item.fecha}}
+          td.visible-xs {{item.minFecha}}
+          td.hidden-xs.columna-estado 
+            | {{item.estado }} 
+            span(ng-show="item.indEstado == 1")
+          td
+            div.dropup(ng-show="item.indEstado == 1")
+              button.btn.btn-secondary.dropdown-toggle(title="{{locale['factura_pagar']}}" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false")
+                span.hidden-xs {{locale['factura_pagar']}}
+                i.fa.fa-eur
+              ul.dropdown-menu.dropdown-menu-right(aria-labelledby="dropdownMenuButton")
+                li
+                  a(ng-click="pagarFactura(item, false)") {{locale['factura_pagar_tarjeta']}}
+                li
+                  a(ng-click="pagarFactura(item, true)") Bizum
+          td 
+            a(ng-click="descargarFactura(item)", download="{{item.numFactura}}.pdf") 
+              span.hidden-xs  {{locale['factura_descargar']}} 
+              i.fa.fa-cloud-download

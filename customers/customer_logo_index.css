@@ -1,0 +1,7 @@
+div.logo-empresa {
+	background: url(../img/logo.png) no-repeat;
+	width: 76px;
+	height: 58px;
+	float: left;
+	/* dmn; */
+}

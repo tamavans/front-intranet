@@ -1,0 +1,6 @@
+extends ./template.jade
+
+block content
+  div.gos-div-content
+    h3 {{locale['pago_factura_pagada']}} 
+    button.btn.btn-primary.btn-block(type="button",onclick="location.href='facturas.html';") {{locale['btn_continuar']}}

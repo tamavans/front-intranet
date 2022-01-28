@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="gosApp">
+  <head>
+    <title>Area de Clientes</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="Cache-Control" content="no-cache, max-age=0, must-revalidate, no-store">
+    <meta name="Pragma" content="no-cache">
+    <meta name="Expires" content="0">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/gossan.css" rel="stylesheet">
+    <link href="assets/css/animation.css" rel="stylesheet">
+    <link href="assets/css/customer.css" rel="stylesheet">
+    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+    <script src="assets/js/angular.min.js"></script>
+    <script src="assets/js/angular-sanitize.js"></script>
+    <script src="assets/js/angular-cookies.min.js"></script>
+    <script src="assets/js/angular-route.min.js"></script>
+    <script src="assets/js/locales/locale_es.js"></script>
+    <script src="assets/js/locales/locale_en.js"></script>
+    <script src="assets/js/locales/locale_ca.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/gosApp.js"> </script> 
+     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+     <!--[if lt IE 9]>
+       <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+     <![endif]-->
+  </head>
+  <body class="container-fluid" ng-controller="localeCtrl" onunload="document.getElementsByTagName('body')[0].innerHTML=''">
+    <nav class="navbar navbar-default">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false"><span class="sr-only">Menu</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"> </span></button><a class="navbar-brand" href="#" target="_self"> 
+            <div class="logo-empresa">&nbsp;</div>{{nombre_empresa}}</a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1" ng-controller="sessionController" ng-init="loadData()">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="home.html" target="_self"> <i class="fa fa-home us-menu-home"> </i>{{locale['menu_home']}}</a></li>
+            <li><a href="misdatos.html" target="_self"> <i class="fa fa-user us-menu-profile"></i>{{ locale['menu_perfil']}}</a></li>
+            <li><a href="facturas.html" target="_self"><i class="fa fa-file us-menu-facturas"></i> {{locale['menu_facturas']}}</a></li>
+            <li><a href="llamadas.html" ng-show="{{tienellamadas}}" target="_self"><i class="fa fa-phone us-menu-llamadas">  </i> {{locale['menu_consumo']}} </a></li>
+            <!-- li: a(href="#", target="_self") -->
+            <!--   i.fa.fa-comments-o-->
+            <!--   |  {{locale['menu_contacto']}}-->
+            <li><a href="index.html" ng-click="exitSession()" target="_self"><i class="fa fa-sign-out"></i>{{locale['menu_salir']}}</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Fin menu-->
+    <div class="container animacion">
+      <div class="container" ng-controller="globalmesaggeController" ng-show="globalmesagge != null &amp;&amp; globalmesagge.trim().length &gt; 0">
+        <div class="alert alert-info" role="alert">{{globalmesagge}}</div>
+      </div>
+      <div class="container" ng-controller="suspensionController" ng-init="loadData()">
+        <h3>{{locale['suspension_title']}}</h3>
+        <hr>
+        <form>
+          <div class="from-row" ng-show="messages != null">
+            <div class="form-group col-md-12">
+              <div class=" alert alert-warning" ng-repeat="sms in messages" role="alert">{{sms}}              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="smesInicio">{{locale['suspension_mes_ini']}}</label>
+              <select class="form-control" id="smesInicio" ng-model="suspension.mesInicio" ng-change="handleMesInicio()">
+                <option value="1" ng-selected="suspension.mesInicio == 1">{{locale['gen_mes_01']}} </option>
+                <option value="2" ng-selected="suspension.mesInicio == 2">{{locale['gen_mes_02']}}  </option>
+                <option value="3" ng-selected="suspension.mesInicio == 3">{{locale['gen_mes_03']}} </option>
+                <option value="4" ng-selected="suspension.mesInicio == 4">{{locale['gen_mes_04']}} </option>
+                <option value="5" ng-selected="suspension.mesInicio == 5">{{locale['gen_mes_05']}} </option>
+                <option value="6" ng-selected="suspension.mesInicio == 6">{{locale['gen_mes_06']}}  </option>
+                <option value="7" ng-selected="suspension.mesInicio == 7">{{locale['gen_mes_07']}} </option>
+                <option value="8" ng-selected="suspension.mesInicio == 8">{{locale['gen_mes_08']}} </option>
+                <option value="9" ng-selected="suspension.mesInicio == 9">{{locale['gen_mes_09']}} </option>
+                <option value="10" ng-selected="suspension.mesInicio == 10">{{locale['gen_mes_10']}}  </option>
+                <option value="11" ng-selected="suspension.mesInicio == 11">{{locale['gen_mes_11']}} </option>
+                <option value="12" ng-selected="suspension.mesInicio == 12">{{locale['gen_mes_12']}} </option>
+              </select>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="sanioInicio">{{locale['suspension_anio_ini']}}</label>
+              <select class="form-control" id="sanioInicio" ng-model="suspension.anioInicio">
+                <option ng-repeat="yyyy in anios" value="{{yyyy}}">{{yyyy}}</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="smesFin">{{locale['suspension_mes_fin']}}</label>
+              <select class="form-control" id="smesFin" ng-model="suspension.mesFin" ng-change="handleMesFin()">
+                <option value=""></option>
+                <option value="1" ng-selected="suspension.mesFin == 1">{{locale['gen_mes_01']}} </option>
+                <option value="2" ng-selected="suspension.mesFin == 2">{{locale['gen_mes_02']}}  </option>
+                <option value="3" ng-selected="suspension.mesFin == 3">{{locale['gen_mes_03']}} </option>
+                <option value="4" ng-selected="suspension.mesFin == 4">{{locale['gen_mes_04']}} </option>
+                <option value="5" ng-selected="suspension.mesFin == 5">{{locale['gen_mes_05']}} </option>
+                <option value="6" ng-selected="suspension.mesFin == 6">{{locale['gen_mes_06']}}  </option>
+                <option value="7" ng-selected="suspension.mesFin == 7">{{locale['gen_mes_07']}} </option>
+                <option value="8" ng-selected="suspension.mesFin == 8">{{locale['gen_mes_08']}} </option>
+                <option value="9" ng-selected="suspension.mesFin == 9">{{locale['gen_mes_09']}} </option>
+                <option value="10" ng-selected="suspension.mesFin == 10">{{locale['gen_mes_10']}}  </option>
+                <option value="11" ng-selected="suspension.mesFin == 11">{{locale['gen_mes_11']}} </option>
+                <option value="12" ng-selected="suspension.mesFin == 12">{{locale['gen_mes_12']}} </option>
+              </select>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="sanioFin">{{locale['suspension_anio_fin']}}</label>
+              <select class="form-control" id="sanioFin" ng-model="suspension.anioFin" ng-show="suspension.anioFin != null &amp;&amp; suspension.anioFin.trim().length&gt;0">
+                <option ng-repeat="yyyy in anios" value="{{yyyy}}">{{yyyy}}</option>
+              </select>
+              <div class=" alert alert-warning" role="alert" ng-show="suspension.anioFin ==null || suspension.anioFin.trim().length==0">{{locale['misdatos_suspension_sin_fin']}}</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-xs-12" ng-hide="loading"> 
+              <button class="btnAltaSuspesion btn btn-info col-xs-12" ng-click="enviarSolicitud()">{{locale['misdatos_solicitar_suspension']}}</button>
+            </div>
+            <div class="form-group col-xs-12" ng-show="loading">
+              <div class="request-loading"> <i class="fa fa-refresh fa-spin fs-5"></i></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins)-->
+    <script src="assets/js/jquery.min.js"></script>
+    <!--Include all compiled plugins (below), or include individual files as needed-->
+    <script src="assets/js/bootstrap.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="gosApp">
+  <head>
+    <title>Area de Clientes</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="Cache-Control" content="no-cache, max-age=0, must-revalidate, no-store">
+    <meta name="Pragma" content="no-cache">
+    <meta name="Expires" content="0">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/gossan.css" rel="stylesheet">
+    <link href="assets/css/animation.css" rel="stylesheet">
+    <link href="assets/css/customer.css" rel="stylesheet">
+    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+    <script src="assets/js/angular.min.js"></script>
+    <script src="assets/js/angular-sanitize.js"></script>
+    <script src="assets/js/angular-cookies.min.js"></script>
+    <script src="assets/js/angular-route.min.js"></script>
+    <script src="assets/js/locales/locale_es.js"></script>
+    <script src="assets/js/locales/locale_en.js"></script>
+    <script src="assets/js/locales/locale_ca.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/gosApp.js"> </script> 
+     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+     <!--[if lt IE 9]>
+       <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+     <![endif]-->
+  </head>
+  <body class="container-fluid" ng-controller="localeCtrl" onunload="document.getElementsByTagName('body')[0].innerHTML=''">
+    <div class="page-header container-fluid">
+      <h1 class="page-title"> 
+        <div class="logo-empresa">&nbsp;</div>{{nombre_empresa}} <small>{{locale['area_cliente']}}</small>
+        <div class="btn-group navbar-btn navbar-right">
+          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{locale.id}}<span class="caret"></span></button>
+          <ul class="dropdown-menu">
+            <li><a ng-click="localeHandle('ES')">ES</a></li>
+            <li><a ng-click="localeHandle('EN')">EN</a></li>
+            <li><a ng-click="localeHandle('CA')">CA</a></li>
+          </ul>
+        </div>
+      </h1>
+    </div>
+    <div class="container animacion">
+      <div class="container" ng-controller="globalmesaggeController" ng-show="globalmesagge != null &amp;&amp; globalmesagge.trim().length &gt; 0">
+        <div class="alert alert-info" role="alert">{{globalmesagge}}</div>
+      </div>
+      <div class="row">
+        <div class="col-sm-8">
+          <div class="well text-center" id="bienvenido" ng-controller="recoveryCtrl">
+            <h3>{{locale.bienvenido}}</h3>
+            <p>{{locale.bienvenido_texto}}</p>
+            <button class="btn btn-default" type="submit" ng-click="mostrarFormularioSolicitud()" ng-hide="visible">{{locale.solicitar_acceso}}</button>
+            <div class="text-left animacion" ng-show="info">
+              <div class="alert alert-info">
+                <p>{{locale.recovery_info}}</p>
+              </div>
+            </div>
+            <div class="text-left animacion" ng-show="visible &amp;&amp; !info">
+              <p> <b>{{locale.recovery_title}}</b></p>
+              <div class="panel panel-default">
+                <div class="panel-body" ng-hide="loading">
+                  <form class="form-gossan" name="recForm" lang="{{locale.id}}">
+                    <div class="alert alert-warning" role="alert" ng-message-exp="fail" ng-show="messages != null &amp;&amp; messages.length&gt;0"> 
+                      <ul class="errors" ng-repeat="item in messages"> 
+                        <li>{{item}}</li>
+                      </ul>
+                    </div>
+                    <input class="form-control" id="dni" placeholder="{{locale.recovery_dni}}" autofocus ng-model="dni" ng-trim="true" maxlength="20">
+                    <div class="input-group"><span class="input-group-addon">@</span>
+                      <input class="form-control" id="mail" placeholder="{{locale.recovery_mail}}" autofocus ng-model="mail" ng-trim="true" maxlength="200">
+                    </div>
+                    <p class="visible-xs">{{locale.recovery_ccc}}</p>
+                    <input class="form-control" id="ccc" placeholder="{{locale.recovery_ccc}}" autofocus ng-model="ccc" ng-trim="true" maxlength="4">
+                    <div class="input-group"><span class="input-group-addon">€</span>
+                      <input class="form-control" id="importe" placeholder="{{locale.recovery_imp}}" autofocus ng-model="imp" ng-trim="true" maxlength="20">
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit" ng-click="recoveryMail()">{{locale['recovery_btn_solicitar']}}</button>
+                  </form>
+                </div>
+                <div class="panel-body" ng-show="loading">
+                  <div class="request-loading"> <i class="fa fa-refresh fa-spin fs-5"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="form-signin">
+            <div class="panel panel-default span4 offset4">
+              <div class="panel-heading">{{locale.incio_sesion}}</div>
+              <div class="panel-body" ng-controller="loginCtrl">
+                <form class="form-gossan" ng-hide="loading" lang="{{locale.id}}">
+                  <div class="alert alert-warning" role="alert" ng-message-exp="fail" ng-show="message != null &amp;&amp; message.trim().length&gt;0">{{message}}</div>
+                  <input class="form-control" id="user" placeholder="{{locale.login_usuario}}" autofocus ng-model="user" maxlength="200">
+                  <input class="form-control" id="password" type="password" placeholder="{{locale.login_pass}}" ng-model="pass" maxlength="20">
+                  <button class="btn btn-primary btn-block" type="submit" ng-click="login()">{{locale.login_boton}}</button>
+                </form>
+                <div class="request-loading" ng-show="loading"><i class="fa fa-refresh fa-spin fs-5"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins)-->
+    <script src="assets/js/jquery.min.js"></script>
+    <!--Include all compiled plugins (below), or include individual files as needed-->
+    <script src="assets/js/bootstrap.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="gosApp">
+  <head>
+    <title>Area de Clientes</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="Cache-Control" content="no-cache, max-age=0, must-revalidate, no-store">
+    <meta name="Pragma" content="no-cache">
+    <meta name="Expires" content="0">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/gossan.css" rel="stylesheet">
+    <link href="assets/css/animation.css" rel="stylesheet">
+    <link href="assets/css/customer.css" rel="stylesheet">
+    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+    <script src="assets/js/angular.min.js"></script>
+    <script src="assets/js/angular-sanitize.js"></script>
+    <script src="assets/js/angular-cookies.min.js"></script>
+    <script src="assets/js/angular-route.min.js"></script>
+    <script src="assets/js/locales/locale_es.js"></script>
+    <script src="assets/js/locales/locale_en.js"></script>
+    <script src="assets/js/locales/locale_ca.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/gosApp.js"> </script> 
+     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+     <!--[if lt IE 9]>
+       <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+     <![endif]-->
+  </head>
+  <body class="container-fluid" ng-controller="localeCtrl" onunload="document.getElementsByTagName('body')[0].innerHTML=''">
+    <nav class="navbar navbar-default">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false"><span class="sr-only">Menu</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"> </span></button><a class="navbar-brand" href="#" target="_self"> 
+            <div class="logo-empresa">&nbsp;</div>{{nombre_empresa}}</a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1" ng-controller="sessionController" ng-init="loadData()">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="home.html" target="_self"> <i class="fa fa-home us-menu-home"> </i>{{locale['menu_home']}}</a></li>
+            <li><a href="misdatos.html" target="_self"> <i class="fa fa-user us-menu-profile"></i>{{ locale['menu_perfil']}}</a></li>
+            <li><a href="facturas.html" target="_self"><i class="fa fa-file us-menu-facturas"></i> {{locale['menu_facturas']}}</a></li>
+            <li><a href="llamadas.html" ng-show="{{tienellamadas}}" target="_self"><i class="fa fa-phone us-menu-llamadas">  </i> {{locale['menu_consumo']}} </a></li>
+            <!-- li: a(href="#", target="_self") -->
+            <!--   i.fa.fa-comments-o-->
+            <!--   |  {{locale['menu_contacto']}}-->
+            <li><a href="index.html" ng-click="exitSession()" target="_self"><i class="fa fa-sign-out"></i>{{locale['menu_salir']}}</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Fin menu-->
+    <div class="container animacion">
+      <div class="container" ng-controller="globalmesaggeController" ng-show="globalmesagge != null &amp;&amp; globalmesagge.trim().length &gt; 0">
+        <div class="alert alert-info" role="alert">{{globalmesagge}}</div>
+      </div>
+      <div class="gos-div-content" ng-controller="llamadasController" ng-init="loadData()">
+        <h2>{{locale['llamadas_title']}}</h2>
+        <hr>
+        <h4 class="text-center" ng-show="telefonos.length === 0">{{locale['llamadas_no_telef']}} </h4>
+        <form class="form-inline" ng-show="telefonos.length &gt; 0">
+          <div class="form-group"> 
+            <label for="telefonos">{{locale['llamadas_form_telef']}}</label>
+            <select class="form-control" id="telefonos" ng-model="stelef" ng-change="recuperarPeriodos()"> 
+              <option ng-repeat="item in telefonos" ng-selected="{{$first}}" value="{{item.telefono}}">{{item.telefono}} </option>
+            </select>
+          </div>
+          <div class="form-group form-line-margin"> 
+            <label for="periodos">{{locale['llamadas_form_periodos']}}</label>
+            <select class="form-control" id="periodos" ng-model="sper">
+              <option value="">{{locale['llamadas_form_periodos_actual']}} </option>
+              <option ng-repeat="item in periodos" value="{{item.codPeriodo}}">{{item.rango}}</option>
+            </select>
+          </div>
+          <button class="btn btn-default form-line-margin" ng-click="recuperarllamadas()">{{locale['llamadas_form_btn_llamadas']}} </button>
+        </form><br ng-show="paquete.servicios != empty">
+        <div class="row" ng-show="paquete.servicios != empty">
+          <div class="col-sm-12">
+            <h3>{{locale['llamadas_contratados']}}</h3>
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="panel panel-default">
+                  <div class="panel-heading">{{locale['llamadas_paquete']}}</div>
+                  <div class="panel-body"> 
+                    <div class="info-paquete"><span class="pnombre">{{paquete.nombre}}</span><span class="contratos" ng-repeat="serv in paquete.servicios"> - {{serv}}</span><br>
+                      <address>
+                         {{paquete.direccion.calle}}<br>{{paquete.direccion.codigoPostal}} {{paquete.direccion.localidad}}, {{paquete.direccion.provincia}} ( {{paquete.direccion.pais}} )<br></address>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><br ng-show="bolsa.length &gt; 0">
+        <h3 ng-show="bolsa.length &gt; 0">{{locale['llamadas_bolsa_title']}}</h3>
+        <div class="panel panel-default" style="padding: 15px" ng-show="bolsa.length &gt; 0">
+          <dic class="panel-body" ng-repeat="item in bolsa">
+            <h4 ng-if="item.name">{{locale['llamadas_bolsa_nombre']}} {{item.name}} </h4>
+            <h4 ng-if="!item.name">{{locale['llamadas_bolsa_nombre']}} {{item.total | number:2 }} {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  {{item.compartida ? "*" : " "}}</h4>
+            <p class="minLibres">{{locale['llamadas_bolsa_libres']}} {{item.total - item.consumido | number:2}}  {{ item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}} </p>
+            <div class="progress">
+              <div class="progress-bar {{(item.consumido * 100 / item.total) &lt;40 ? 'progress-bar-info' : ( (item.consumido * 100 / item.total) &lt;80 ? 'progress-bar-warning' : 'progress-bar-danger') }}  " role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" ng-attr-style="width: {{item.consumido * 100 / item.total}}%"><span class="{{(item.consumido * 100 / item.total) &gt;=20 ? 'info_white' :  'info_black'}} " ng-show="item.consumido != null &amp;&amp; item.consumido&gt;0">{{locale['llamadas_bolsa_consumidos']}}  {{item.consumido  | number:2}}  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  </span><span class="info_black" ng-show="item.consumido == null || item.consumido == 0">{{locale['llamadas_bolsa_consumidos']}}  0  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  </span></div>
+            </div><i ng-show="item.compartida">{{locale['llamadas_bolsa_compartida']}}</i>
+          </dic>
+        </div><br ng-show="resumen.length &gt; 0">
+        <h3 ng-show="resumen.length &gt; 0">{{locale['llamadas_resumen']}}</h3>
+        <table class="table table-striped gos-data-table" ng-show="resumen.length &gt; 0">
+          <thead>
+            <tr>
+              <th>{{locale['llamadas_tipo_llamada']}}</th>
+              <th class="hidden-xs">{{locale['llamadas_tarifa']}}</th>
+              <th class="hidden-xs">{{locale['llamadas_numLlamadas']}}</th>
+              <th class="hidden-xs">{{locale['llamadas_duracion']}}</th>
+              <th class="visible-xs">{{locale['llamadas_duracion_min']}}</th>
+              <th class="hidden-xs"> {{locale['llamadas_importe']}} </th>
+              <th class="visible-xs">{{locale['llamadas_importe_min']}} </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="item in resumen">
+              <td>{{item.destino}}</td>
+              <td class="hidden-xs">{{item.tarifa}}</td>
+              <td class="hidden-xs">{{item.numLlamadas}}</td>
+              <td>{{item.duracion}}</td>
+              <td>{{item.importe | number:2}} </td>
+            </tr>
+          </tbody>
+        </table><br ng-show="detalle.length &gt; 0">
+        <h3 ng-show="detalle.length &gt; 0">{{locale['llamadas_detalle']}}</h3>
+        <table class="table table-striped gos-data-table" ng-show="detalle.length &gt; 0">
+          <thead>
+            <tr>
+              <th>{{locale['llamadas_numero']}}</th>
+              <th class="hidden-xs">{{locale['llamadas_destino']}}</th>
+              <th class="hidden-xs">{{locale['llamadas_tarifa']}}</th>
+              <th>{{locale['llamadas_fecha']}}</th>
+              <th class="hidden-xs">{{locale['llamadas_duracion']}}</th>
+              <th>{{locale['llamadas_importe_min']}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="item in detalle">
+              <td>{{item.numDestino}}</td>
+              <td class="hidden-xs">{{item.destino}}</td>
+              <td class="hidden-xs">{{item.tarifa}}</td>
+              <td>{{item.fecha}}</td>
+              <td class="hidden-xs">{{item.duracionLlamada}}</td>
+              <td>{{item.importe | number:2}}              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins)-->
+    <script src="assets/js/jquery.min.js"></script>
+    <!--Include all compiled plugins (below), or include individual files as needed-->
+    <script src="assets/js/bootstrap.min.js"></script>
+  </body>
+</html>

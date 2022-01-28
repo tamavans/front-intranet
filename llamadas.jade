@@ -1,0 +1,97 @@
+extends ./template.jade
+
+block content
+  div.gos-div-content(ng-controller="llamadasController",ng-init="loadData()")
+    h2 {{locale['llamadas_title']}}
+    hr
+    h4(ng-show="telefonos.length === 0").text-center {{locale['llamadas_no_telef']}} 
+    form(ng-show="telefonos.length > 0").form-inline
+      .form-group 
+        label(for="telefonos") {{locale['llamadas_form_telef']}}
+        select.form-control(id="telefonos",ng-model="stelef",  ng-change="recuperarPeriodos()") 
+          option( ng-repeat="item in telefonos",ng-selected="{{$first}}", value="{{item.telefono}}") {{item.telefono}} 
+      .form-group.form-line-margin 
+        label(for="periodos") {{locale['llamadas_form_periodos']}}
+        select.form-control(id="periodos",ng-model="sper")
+          option(value="") {{locale['llamadas_form_periodos_actual']}} 
+          option(ng-repeat="item in periodos", value="{{item.codPeriodo}}") {{item.rango}}
+      button.btn.btn-default.form-line-margin(ng-click="recuperarllamadas()") {{locale['llamadas_form_btn_llamadas']}} 
+    
+    br(ng-show="paquete.servicios != empty")
+    div.row(ng-show="paquete.servicios != empty")
+      div.col-sm-12
+        h3 {{locale['llamadas_contratados']}}
+        .row
+            div.col-sm-12
+              .panel.panel-default
+                .panel-heading {{locale['llamadas_paquete']}}
+                .panel-body 
+                    .info-paquete
+                        span.pnombre {{paquete.nombre}}
+                        span.contratos(ng-repeat="serv in paquete.servicios")
+                          |  - {{serv}}
+                        br
+                        address  
+                          | {{paquete.direccion.calle}}
+                          br
+                          | {{paquete.direccion.codigoPostal}} {{paquete.direccion.localidad}}, {{paquete.direccion.provincia}} ( {{paquete.direccion.pais}} )
+                          br
+    
+    br(ng-show="bolsa.length > 0") 
+    h3(ng-show="bolsa.length > 0") {{locale['llamadas_bolsa_title']}}
+    
+    div.panel.panel-default(style="padding: 15px", ng-show="bolsa.length > 0")
+      dic.panel-body(ng-repeat="item in bolsa")
+        h4(ng-if="item.name") {{locale['llamadas_bolsa_nombre']}} {{item.name}} 
+        h4(ng-if="!item.name") {{locale['llamadas_bolsa_nombre']}} {{item.total | number:2 }} {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  {{item.compartida ? "*" : " "}}
+        p.minLibres {{locale['llamadas_bolsa_libres']}} {{item.total - item.consumido | number:2}}  {{ item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}} 
+        div.progress
+          div.progress-bar(class="{{(item.consumido * 100 / item.total) <40 ? 'progress-bar-info' : ( (item.consumido * 100 / item.total) <80 ? 'progress-bar-warning' : 'progress-bar-danger') }}  ", role="progressbar", aria-valuenow="80", aria-valuemin="0", aria-valuemax="100", ng-attr-style="width: {{item.consumido * 100 / item.total}}%" )
+            span(ng-show="item.consumido != null && item.consumido>0", class="{{(item.consumido * 100 / item.total) >=20 ? 'info_white' :  'info_black'}} ") {{locale['llamadas_bolsa_consumidos']}}  {{item.consumido  | number:2}}  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  
+            span(ng-show="item.consumido == null || item.consumido == 0",class="info_black") {{locale['llamadas_bolsa_consumidos']}}  0  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  
+            
+        i(ng-show="item.compartida") {{locale['llamadas_bolsa_compartida']}}
+    
+    br(ng-show="resumen.length > 0")
+    h3(ng-show="resumen.length > 0") {{locale['llamadas_resumen']}}
+    table.table.table-striped(class="gos-data-table",ng-show="resumen.length > 0")
+      thead
+        tr
+          th {{locale['llamadas_tipo_llamada']}}
+          th.hidden-xs {{locale['llamadas_tarifa']}}
+          th.hidden-xs {{locale['llamadas_numLlamadas']}}
+          th.hidden-xs {{locale['llamadas_duracion']}}
+          th.visible-xs {{locale['llamadas_duracion_min']}}
+          th.hidden-xs  {{locale['llamadas_importe']}} 
+          th.visible-xs {{locale['llamadas_importe_min']}} 
+      tbody
+        tr(ng-repeat="item in resumen")
+          td {{item.destino}}
+          td.hidden-xs {{item.tarifa}}
+          td.hidden-xs {{item.numLlamadas}}
+          td {{item.duracion}}
+          td {{item.importe | number:2}} 
+    
+    br(ng-show="detalle.length > 0")
+    h3(ng-show="detalle.length > 0") {{locale['llamadas_detalle']}}
+    table.table.table-striped(class="gos-data-table",ng-show="detalle.length > 0")
+      thead
+        tr
+          th {{locale['llamadas_numero']}}
+          th.hidden-xs {{locale['llamadas_destino']}}
+          th.hidden-xs {{locale['llamadas_tarifa']}}
+          th {{locale['llamadas_fecha']}}
+          th.hidden-xs {{locale['llamadas_duracion']}}
+          th {{locale['llamadas_importe_min']}}
+      tbody
+        tr(ng-repeat="item in detalle")
+          td {{item.numDestino}}
+          td.hidden-xs {{item.destino}}
+          td.hidden-xs {{item.tarifa}}
+          td {{item.fecha}}
+          td.hidden-xs {{item.duracionLlamada}}
+          td {{item.importe | number:2}}              
+    
+      
+       
+ 

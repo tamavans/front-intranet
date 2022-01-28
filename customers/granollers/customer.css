@@ -1,0 +1,13 @@
+/*Ocultamos la columna estado del listado de facturas*/
+th.columna-estado
+{
+	display: none;
+}
+td.columna-estado
+{
+	display: none;
+}
+
+p.minLibres {
+  display: none;
+}

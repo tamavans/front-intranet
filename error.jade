@@ -1,0 +1,11 @@
+extends ./template.jade
+
+block menu
+  div.page-header
+    h1 {{locale['empresa']}} 
+      small {{locale['area_cliente']}}
+block content
+  h1 {{locale['error_title']}}
+  p {{locale['error_descripcion']}}
+    a(href="index.html", target="_self") {{locale['btn_volver']}}
+ 

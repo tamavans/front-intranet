@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="gosApp">
+  <head>
+    <title>Area de Clientes</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="Cache-Control" content="no-cache, max-age=0, must-revalidate, no-store">
+    <meta name="Pragma" content="no-cache">
+    <meta name="Expires" content="0">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/gossan.css" rel="stylesheet">
+    <link href="assets/css/animation.css" rel="stylesheet">
+    <link href="assets/css/customer.css" rel="stylesheet">
+    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
+    <script src="assets/js/angular.min.js"></script>
+    <script src="assets/js/angular-sanitize.js"></script>
+    <script src="assets/js/angular-cookies.min.js"></script>
+    <script src="assets/js/angular-route.min.js"></script>
+    <script src="assets/js/locales/locale_es.js"></script>
+    <script src="assets/js/locales/locale_en.js"></script>
+    <script src="assets/js/locales/locale_ca.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/gosApp.js"> </script> 
+     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+     <!--[if lt IE 9]>
+       <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+     <![endif]-->
+  </head>
+  <body class="container-fluid" ng-controller="localeCtrl" onunload="document.getElementsByTagName('body')[0].innerHTML=''">
+    <nav class="navbar navbar-default">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false"><span class="sr-only">Menu</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"> </span></button><a class="navbar-brand" href="#" target="_self"> 
+            <div class="logo-empresa">&nbsp;</div>{{nombre_empresa}}</a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1" ng-controller="sessionController" ng-init="loadData()">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="home.html" target="_self"> <i class="fa fa-home us-menu-home"> </i>{{locale['menu_home']}}</a></li>
+            <li><a href="misdatos.html" target="_self"> <i class="fa fa-user us-menu-profile"></i>{{ locale['menu_perfil']}}</a></li>
+            <li><a href="facturas.html" target="_self"><i class="fa fa-file us-menu-facturas"></i> {{locale['menu_facturas']}}</a></li>
+            <li><a href="llamadas.html" ng-show="{{tienellamadas}}" target="_self"><i class="fa fa-phone us-menu-llamadas">  </i> {{locale['menu_consumo']}} </a></li>
+            <!-- li: a(href="#", target="_self") -->
+            <!--   i.fa.fa-comments-o-->
+            <!--   |  {{locale['menu_contacto']}}-->
+            <li><a href="index.html" ng-click="exitSession()" target="_self"><i class="fa fa-sign-out"></i>{{locale['menu_salir']}}</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Fin menu-->
+    <div class="container animacion">
+      <div class="container" ng-controller="globalmesaggeController" ng-show="globalmesagge != null &amp;&amp; globalmesagge.trim().length &gt; 0">
+        <div class="alert alert-info" role="alert">{{globalmesagge}}</div>
+      </div>
+      <!--.container(ng-controller="misDatosController",ng-init="loadData()")-->
+      <div class="container" ng-controller="misDatosController" ng-init="loadData()">             
+        <h3>{{locale['mis_datos_title']}}</h3>
+        <hr>
+        <div class="row">
+          <div class="col-sm-12 col-md-8">
+            <div class="panel panel-default">
+              <div class="panel-heading">{{locale['mis_datos_datos_personales']}}</div>
+              <div class="panel-body">
+                <dl class="dl-horizontal">
+                  <dt>{{locale['misdatos_nombre']}}</dt>
+                  <dd>{{cliente.name}}</dd>
+                  <dt>{{locale['misdatos_dni']}}</dt>
+                  <dd>{{cliente.dni}}</dd>
+                  <dt>{{locale['misdatos_iban']}}</dt>
+                  <dd>{{cliente.datosBancarios}}</dd>
+                </dl>
+                <hr>
+                <dl class="dl-horizontal">
+                  <dt>{{locale['misdatos_telefonos']}}</dt>
+                  <dd>{{cliente.telefonos}}</dd>
+                  <dt>{{locale['misdatos_mails']}}</dt>
+                  <dd>{{cliente.mail}} </dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-4">
+            <div class="panel panel-default">
+              <div class="panel-heading">{{locale['misdatos_direcciones']}}</div>
+              <div class="panel-body">
+                <address><strong>{{locale['misdatos_dfact']}}</strong><br>{{cliente.direccionFacturacion.calle}}<br>{{cliente.direccionFacturacion.codigoPostal}} {{cliente.direccionFacturacion.localidad}}, <br>{{cliente.direccionFacturacion.provincia}} ( {{cliente.direccionFacturacion.pais}} )<br></address>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12 col-md-8">
+            <h3>{{locale['misdatos_contratados']}}                </h3>
+            <hr>
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="panel panel-default">
+                  <div class="panel-heading">{{locale['misdatos_paquetes']}}</div>
+                  <div class="panel-body"> 
+                    <div class="info-paquete" ng-repeat="item in cliente.paquetes"><span class="pnombre font-weight-bold">{{item.nombre}}</span><span class="contratos" ng-repeat="serv in item.servicios"> - {{serv}}</span><br>
+                      <address>
+                         {{item.direccion.calle}}<br>{{item.direccion.codigoPostal}} {{item.direccion.localidad}}, {{item.direccion.provincia}} ( {{item.direccion.pais}} )</address>
+                      <div class="suspensiones" ng-show="item.enableSuspension">
+                        <button class="btnRedSuspesion btn btn-warning" ng-show="item.suspensionesDTO== null || item.suspensionesDTO.length==0" ng-click="altaSuspension(item)">{{locale['misdatos_solicitar_suspension']}}</button><span class="info-suspension"></span>
+                        <div class="info-suspension" ng-show="item.suspensionesDTO!= null &amp;&amp; item.suspensionesDTO.length&gt;0" ng-repeat="sus in item.suspensionesDTO">
+                          <div class="alert alert-danger" ng-show="sus.activa" role="alert">{{locale['misdatos_suspension_en_curso']}} {{sus.fechaInicio}}  <span ng-show="sus.fechaFin != null &amp;&amp; sus.fechaFin.length&gt;0">{{locale['misdatos_suspension_con_fin']}} {{sus.fechaFin}}</span><span ng-show="sus.fechaFin == null || sus.fechaFin.trim().length == 0">{{locale['misdatos_suspension_sin_fin']}}</span></div>
+                          <div class=" alert alert-warning" ng-hide="sus.activa" role="alert">{{locale['misdatos_suspension_prevista']}} {{sus.fechaInicio}}  <span ng-show="sus.fechaFin != null &amp;&amp; sus.fechaFin.length&gt;0">{{locale['misdatos_suspension_con_fin']}} {{sus.fechaFin}}</span><span ng-show="sus.fechaFin == null || sus.fechaFin.trim().length == 0">{{locale['misdatos_suspension_sin_fin']}}</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-4">
+            <h3>{{locale['misdatos_micuenta']}}</h3>
+            <hr>
+            <div class="panel panel-default">
+              <div class="panel-heading">{{locale['misdatos_passwd_cambiar']}}</div>
+              <div class="panel-body">
+                <div class="request-loading" ng-show="loading"> <i class="fa fa-refresh fa-spin fs-5"></i></div>
+                <form lang="{{locale.id}}" ng-hide="loading"> 
+                  <div class="alert alert-info" role="alert" ng-show="info != null &amp;&amp; info.trim().length&gt;0">{{info}}</div>
+                  <div class="alert alert-warning" role="alert" ng-show="message.length&gt;0">
+                    <ul class="errors" ng-repeat="item in message"> 
+                      <li>{{item}}</li>
+                    </ul>
+                  </div>
+                  <div class="form-group">
+                    <input class="form-control" id="passwordOld" ng-model="passwdold" type="password" placeholder="{{locale['misdatos_passwd_actual']}}">
+                  </div>
+                  <div class="form-group">
+                    <input class="form-control" id="password" ng-model="passwd" type="password" placeholder="{{locale['misdatos_passwd_nueva']}}">
+                  </div>
+                  <div class="form-group">
+                    <input class="form-control" id="passwordRepe" ng-model="passwdre" type="password" placeholder="{{locale['misdatos_passwd_repe']}}">
+                  </div>
+                  <button class="btn btn-primary btn-block" type="submit" ng-click="updatePasswd()">{{locale['btn_modificar']}}</button>
+                </form>
+              </div>
+            </div>
+            <hr ng-show="cliente.puedeAsociarTarjeta || cliente.puedeModificarTarjeta || cliente.puedeDesvincularTarjeta">
+            <div class="panel panel-default" ng-show="cliente.puedeAsociarTarjeta || cliente.puedeModificarTarjeta || cliente.puedeDesvincularTarjeta">
+              <div class="panel-heading">{{locale['misdatos_pago_con_tarjeta']}}</div>
+              <div class="panel-body">
+                <div class="request-loading" ng-show="loading"> <i class="fa fa-refresh fa-spin fs-5"></i></div>
+                <form id="formVincularTarjeta" lang="{{locale.id}}" ng-hide="loading" method="POST" ng-show="cliente.puedeAsociarTarjeta || cliente.puedeModificarTarjeta">
+                  <input ng-repeat="item in datosVincularTarjeta.params" type="hidden" name="{{item.key}}" value="{{item.value}}">
+                  <label for="checkEnviar" ng-show="valicion_pago_tarjeta === true">
+                    <input id="checkEnviar" ng-model="checkedEnviar" type="checkbox"><span ng-bind-html="locale['texto_valicion_pago_tarjeta']"></span>
+                  </label>
+                  <button class="btn btn-primary btn-block" ng-disabled="!checkedEnviar" ng-show="cliente.puedeAsociarTarjeta" type="submit" ng-click="vincularTarjeta()">{{locale['misdatos_asociar_tarjeta']}}</button>
+                  <button class="btn btn-primary btn-block" ng-disabled="!checkedEnviar" ng-show="cliente.puedeModificarTarjeta" type="submit" ng-click="vincularTarjeta()">{{locale['misdatos_actualizar_tarjeta']}}</button>
+                </form>
+                <hr ng-show="cliente.puedeDesvincularTarjeta || (infoDesvincularTarjeta != null &amp;&amp; infoDesvincularTarjeta.trim().length &gt; 0)">
+                <div class="request-loading" ng-show="loadingDesvincularTarjeta"> <i class="fa fa-refresh fa-spin fs-5"></i></div>
+                <div class="alert alert-info" role="alert" ng-hide="loadingDesvincularTarjeta" ng-show="cliente.puedeDesvincularTarjeta &amp;&amp; infoDesvincularTarjeta != null &amp;&amp; infoDesvincularTarjeta.trim().length &gt; 0">{{infoDesvincularTarjeta}}</div>
+                <form lang="{{locale.id}}" ng-hide="loadingDesvincularTarjeta &amp;&amp; !cliente.puedeDesvincularTarjeta" ng-show="cliente.puedeDesvincularTarjeta">
+                  <button class="btn btn-primary btn-block" type="submit" ng-click="desvincularTarjeta()">{{locale['misdatos_desvincular_tarjeta']}}</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins)-->
+    <script src="assets/js/jquery.min.js"></script>
+    <!--Include all compiled plugins (below), or include individual files as needed-->
+    <script src="assets/js/bootstrap.min.js"></script>
+  </body>
+</html>
