@@ -1,9 +1,7 @@
+/*Tamaño de la imagen 150x65 */
 .page-header {
-    padding-bottom: 9px;
     margin: 0px 0 20px;
-    border-bottom: 1px solid #eee;
-    background: url(../img/logotipo.png);
-    padding: 39px 50px 10px 50px;
+    background: url(../img/logo.jpg);
     background-repeat: no-repeat;
     background-position-x: 45px;
     background-position-y: 10px;
@@ -21,14 +19,14 @@
     padding-bottom: 9px;
     margin: 0px 0 20px;
     border-bottom: 1px solid #eee;
-    background: url(../img/logotipo.png);
+    background: url(../img/logo.jpg);
     padding: 115px 50px 10px 50px;
     background-repeat: no-repeat;
     background-position-x: 50%;
     border: 0px;
 }
 
-body .container-fluid {
+.navbar.navbar-default .container-fluid {
     padding-right: 15px;
     padding-left: 15px;
     margin-right: auto;
