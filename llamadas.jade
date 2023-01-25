@@ -43,12 +43,12 @@ block content
     div.panel.panel-default(style="padding: 15px", ng-show="bolsa.length > 0")
       dic.panel-body(ng-repeat="item in bolsa")
         h4(ng-if="item.name") {{locale['llamadas_bolsa_nombre']}} {{item.name}} 
-        h4(ng-if="!item.name") {{locale['llamadas_bolsa_nombre']}} {{item.total | number:2 }} {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  {{item.compartida ? "*" : " "}}
-        p.minLibres {{locale['llamadas_bolsa_libres']}} {{item.total - item.consumido | number:2}}  {{ item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}} 
+        h4(ng-if="!item.name") {{locale['llamadas_bolsa_nombre']}} {{item.total | number:2 }} {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'MB'}}  {{item.compartida ? "*" : " "}}
+        p.minLibres {{locale['llamadas_bolsa_libres']}} {{item.total - item.consumido | number:2}}  {{ item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'MB'}} 
         div.progress
           div.progress-bar(class="{{(item.consumido * 100 / item.total) <40 ? 'progress-bar-info' : ( (item.consumido * 100 / item.total) <80 ? 'progress-bar-warning' : 'progress-bar-danger') }}  ", role="progressbar", aria-valuenow="80", aria-valuemin="0", aria-valuemax="100", ng-attr-style="width: {{item.consumido * 100 / item.total}}%" )
-            span(ng-show="item.consumido != null && item.consumido>0", class="{{(item.consumido * 100 / item.total) >=20 ? 'info_white' :  'info_black'}} ") {{locale['llamadas_bolsa_consumidos']}}  {{item.consumido  | number:2}}  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  
-            span(ng-show="item.consumido == null || item.consumido == 0",class="info_black") {{locale['llamadas_bolsa_consumidos']}}  0  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'Mb'}}  
+            span(ng-show="item.consumido != null && item.consumido>0", class="{{(item.consumido * 100 / item.total) >=20 ? 'info_white' :  'info_black'}} ") {{locale['llamadas_bolsa_consumidos']}}  {{item.consumido  | number:2}}  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'MB'}}  
+            span(ng-show="item.consumido == null || item.consumido == 0",class="info_black") {{locale['llamadas_bolsa_consumidos']}}  0  {{item.indTipo == 0  ? locale['llamadas_bolsa_min'] : 'MB'}}  
             
         i(ng-show="item.compartida") {{locale['llamadas_bolsa_compartida']}}
     
