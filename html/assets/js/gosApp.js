@@ -116,6 +116,8 @@ app.controller('loginCtrl',  function ($scope, $http, $cookies) {
                 $scope.loading=false;
                 if (response.status === 401){
                   $scope.message = glocale.login_error_login;
+                } else if (response.status === 500){
+                   $scope.message = glocale.error_conexion;
                 }else {
                    $scope.message = response.data || glocale.error_conexion;
                 }
@@ -186,6 +188,8 @@ app.controller('recoveryCtrl',  function ($scope, $http) {
                 $scope.loading=false;
                 if (response.status === 401){
                   $scope.messages.push(glocale.login_error_login);
+                } else if (response.status === 500){
+                   $scope.messages.push(glocale.error_conexion);
                 }else {
                    $scope.messages.push(response.data || glocale.error_conexion);
                 }
@@ -227,6 +231,8 @@ app.controller('misDatosController', function ($scope, $http, $cookies, $locatio
 	                }, function errorCallback(response) {
 	                	if (response.status === 401){
 	                		document.location.href = 'index.html';
+                        } else if (response.status === 500){
+                            $scope.message = glocale.error_conexion;
 	                    }else {
 	                    	$scope.message = response.data || glocale.error_conexion;
 	                    }
@@ -235,6 +241,8 @@ app.controller('misDatosController', function ($scope, $http, $cookies, $locatio
           }, function errorCallback(response) {
               if (response.status === 401){
                 document.location.href = 'index.html';
+              } else if (response.status === 500){
+                $scope.message = glocale.error_conexion;
               }else {
                 $scope.message = response.data || glocale.error_conexion;
               }
@@ -295,6 +303,8 @@ app.controller('misDatosController', function ($scope, $http, $cookies, $locatio
                 $scope.loading=false;
                 if (response.status === 401){
                   document.location.href='index.html';
+                } else if (response.status === 500){
+                  $scope.message.push(glocale.error_conexion);
                 }else {
                   $scope.message.push(response.data ||  glocale.error_conexion);
                 }
@@ -461,12 +471,12 @@ app.controller('suspensionController', function ($scope, $http, $cookies) {
             $scope.loading=false;
             if (response.status === 401){
               document.location.href='index.html';
+            }else if (response.status === 400){
+              $scope.messages = [glocale.error_bad_request];
+			} else if (response.status === 500){
+              $scope.messages = [glocale.error_conexion];
             }else {
-              if (response.status === 400){
-                $scope.messages = [glocale.error_bad_request];
-              }else {
-                $scope.messages = [response.statusText ||  glocale.error_conexion];
-              }
+              $scope.messages = [response.statusText ||  glocale.error_conexion];
             }
           });
   }
@@ -485,8 +495,9 @@ app.controller('facturasController', function ($scope, $http, $cookies) {
           }, function errorCallback(response) {
               if (response.status === 401){
                 document.location.href='index.html';
+              } else if (response.status === 500){
+                $scope.message = glocale.error_conexion;
               }else {
-                //alert(response.data ||  glocale.error_conexion);
                 $scope.message = response.data ||  glocale.error_conexion;
               }
             });
@@ -527,6 +538,7 @@ app.controller('facturasController', function ($scope, $http, $cookies) {
 app.controller('llamadasController', function ($scope, $http, $cookies) {
   $scope.tokenId=$cookies.get(COOKIE_NAME) || "";
   $scope.telefonos=[];
+  $scope.telefonosSinFiltrar=[];
   $scope.periodos=[];
   $scope.stelef=null;
   $scope.sper="";
@@ -534,24 +546,73 @@ app.controller('llamadasController', function ($scope, $http, $cookies) {
   $scope.detalle=[];
   $scope.bolsa=[];
   $scope.paquete;
+  $scope.estadosTelefono=[];
+  $scope.estadoTelefonoSeleccionado=null;
   $scope.loadData=function (){
-      $http({
-          method  : 'GET',
-          url     : app.service_name+'/telefonos',
-          headers    : { 'token_id': $scope.tokenId }
-         }).then(function successCallback(response) {
-            $scope.telefonos=response.data;
-            if ($scope.telefonos.length >= 1){
-              $scope.stelef=$scope.telefonos[0].telefono;
-              $scope.recuperarPeriodos($scope.telefonos[0].telefono);
-            }
-          }, function errorCallback(response) {
-              if (response.status === 401){
-                document.location.href='index.html';
-              }else {
-                alert(response.data ||  glocale.error_conexion);
-              }
-            });
+	$scope.estadosTelefono=[
+		{"label": $scope.locale["llamadas_telefono_estado_1"], "value": "1"},
+		{"label": $scope.locale["llamadas_telefono_estado_2"], "value": "2"},
+		{"label": $scope.locale["llamadas_telefono_estado_3"], "value": "3"},
+	];
+	$scope.estadoTelefonoSeleccionado="1";
+	
+	$http(
+		{
+			method  : 'GET',
+			url     : app.service_name+'/telefonos',
+			headers    : { 'token_id': $scope.tokenId }
+		}
+	).then(
+		function successCallback(response) {
+			$scope.telefonosSinFiltrar = response.data;
+			
+			$scope.filtrarTelefonos();
+		},
+		function errorCallback(response) {
+			if (response.status === 401) {
+				document.location.href = 'index.html';
+			} else if (response.status === 500){
+				alert(glocale.error_conexion);
+			} else {
+				alert(response.data ||  glocale.error_conexion);
+			}
+		}
+	);
+  };
+
+  const ESTADO_TELEFONO_ACTIVO = "1";
+  const ESTADO_TELEFONO_EN_BAJA = "2";
+  const ESTADO_TELEFONO_TODO = "3";
+
+  $scope.filtrarTelefonos=function () {
+	if($scope.estadoTelefonoSeleccionado == ESTADO_TELEFONO_ACTIVO) {
+		
+		$scope.telefonos = [];
+		
+		$scope.telefonosSinFiltrar.forEach(function(element) {
+			if(element.fecBaja === null) {
+				$scope.telefonos.push(element);
+			}
+		});
+	} else if($scope.estadoTelefonoSeleccionado == ESTADO_TELEFONO_EN_BAJA) {
+		
+		$scope.telefonos = [];
+		
+		$scope.telefonosSinFiltrar.forEach(function(element) {
+			if(element.fecBaja !== null) {
+				$scope.telefonos.push(element);
+			}
+	   });
+	} else {
+	   $scope.telefonos = $scope.telefonosSinFiltrar;
+	}
+	
+	if ($scope.telefonos.length >= 1){
+		$scope.stelef=$scope.telefonos[0].telefono;
+		$scope.recuperarPeriodos($scope.telefonos[0].telefono);
+	} else {
+		$scope.stelef=null;
+	}
   };
 
   $scope.recuperarPeriodos=function (telef){
@@ -568,6 +629,8 @@ app.controller('llamadasController', function ($scope, $http, $cookies) {
           }, function errorCallback(response) {
               if (response.status === 401){
                 document.location.href='index.html';
+              } else if (response.status === 500){
+                alert(glocale.error_conexion);
               }else {
                 alert(response.data ||  glocale.error_conexion);
               }
@@ -587,8 +650,14 @@ app.controller('llamadasController', function ($scope, $http, $cookies) {
             $scope.bolsa=response.data.bolsa;
             $scope.paquete=response.data.paquete;
           }, function errorCallback(response) {
+              $scope.resumen=[];
+              $scope.detalle=[];
+              $scope.bolsa=[];
+              $scope.paquete=null;
               if (response.status === 401){
                 document.location.href='index.html';
+              } else if (response.status === 500){
+                alert(glocale.error_conexion);
               }else {
                 alert(response.data ||  glocale.error_conexion);
               }
@@ -624,6 +693,8 @@ app.controller('pagoFacturaController', function ($scope, $http, $cookies) {
           }, function errorCallback(response) {
               if (response.status === 401){
                 document.location.href='index.html';
+              } else if (response.status === 500){
+                $scope.message = glocale.error_conexion;
               }else {
                 $scope.message = response.data ||  glocale.error_conexion;
               }

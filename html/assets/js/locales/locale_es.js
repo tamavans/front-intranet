@@ -126,6 +126,10 @@ locale_es = {
   "llamadas_fecha":  "Fecha",
   "llamadas_contratados": "Servicios contratados",
   "llamadas_paquete": "Paquete",
+  "llamadas_form_telefono_estado": "Estado",
+  "llamadas_telefono_estado_1": "Activo",
+  "llamadas_telefono_estado_2": "En baja",
+  "llamadas_telefono_estado_3": "Todos",
 
   "gen_anio" : "Año",
   "gen_mes" : "Mes",

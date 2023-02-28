@@ -59,9 +59,17 @@
       <div class="gos-div-content" ng-controller="llamadasController" ng-init="loadData()">
         <h2>{{locale['llamadas_title']}}</h2>
         <hr>
+        <form class="form-inline">
+          <div class="form-group form-line-margin">
+            <label for="estadoTelefono">{{locale['llamadas_form_telefono_estado']}}</label>
+            <select class="form-control" id="estadoTelefono" ng-model="estadoTelefonoSeleccionado" ng-change="filtrarTelefonos()"> 
+              <option ng-repeat="item in estadosTelefono" ng-selected="{{$first}}" value="{{item.value}}">{{item.label}} </option>
+            </select>
+          </div>
+        </form>
         <h4 class="text-center" ng-show="telefonos.length === 0">{{locale['llamadas_no_telef']}} </h4>
-        <form class="form-inline" ng-show="telefonos.length &gt; 0">
-          <div class="form-group"> 
+        <form class="form-inline" ng-show="telefonos.length &gt; 0" style="margin-top:10px">
+          <div class="form-group form-line-margin">
             <label for="telefonos">{{locale['llamadas_form_telef']}}</label>
             <select class="form-control" id="telefonos" ng-model="stelef" ng-change="recuperarPeriodos()"> 
               <option ng-repeat="item in telefonos" ng-selected="{{$first}}" value="{{item.telefono}}">{{item.telefono}} </option>

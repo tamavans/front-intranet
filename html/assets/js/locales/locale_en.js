@@ -126,6 +126,10 @@ locale_en = {
   "llamadas_fecha":  "Date",
   "llamadas_contratados": "Contracted Services",
   "llamadas_paquete": "Package",
+  "llamadas_form_telefono_estado": "State",
+  "llamadas_telefono_estado_1": "Asset",
+  "llamadas_telefono_estado_2": "In down",
+  "llamadas_telefono_estado_3": "All",
 
   "gen_anio" : "Year",
   "gen_mes" : "Month",

@@ -4,9 +4,14 @@ block content
   div.gos-div-content(ng-controller="llamadasController",ng-init="loadData()")
     h2 {{locale['llamadas_title']}}
     hr
+    form.form-inline
+      .form-group.form-line-margin
+        label(for="estadoTelefono") {{locale['llamadas_form_telefono_estado']}}
+        select.form-control(id="estadoTelefono", ng-model="estadoTelefonoSeleccionado",  ng-change="filtrarTelefonos()") 
+          option( ng-repeat="item in estadosTelefono",ng-selected="{{$first}}", value="{{item.value}}") {{item.label}} 
     h4(ng-show="telefonos.length === 0").text-center {{locale['llamadas_no_telef']}} 
-    form(ng-show="telefonos.length > 0").form-inline
-      .form-group 
+    form(ng-show="telefonos.length > 0", style="margin-top:10px").form-inline
+      .form-group.form-line-margin
         label(for="telefonos") {{locale['llamadas_form_telef']}}
         select.form-control(id="telefonos",ng-model="stelef",  ng-change="recuperarPeriodos()") 
           option( ng-repeat="item in telefonos",ng-selected="{{$first}}", value="{{item.telefono}}") {{item.telefono}} 
