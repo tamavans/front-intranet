@@ -1,7 +1,7 @@
 sysconfig = {
   "empresa": "Gossan",
   "service_name": ".",
-  "connection":"",
+  "connection":"jdbc.1",
   "valicion_pago_tarjeta":false
 }
 
