@@ -232,9 +232,9 @@ app.controller('misDatosController', function ($scope, $http, $cookies, $locatio
 	                	if (response.status === 401){
 	                		document.location.href = 'index.html';
                         } else if (response.status === 500){
-                            $scope.message = glocale.error_conexion;
+                            $scope.message.push(glocale.error_conexion);
 	                    }else {
-	                    	$scope.message = response.data || glocale.error_conexion;
+	                    	$scope.message.push(response.data || glocale.error_conexion);
 	                    }
 	                });
             }
@@ -242,9 +242,9 @@ app.controller('misDatosController', function ($scope, $http, $cookies, $locatio
               if (response.status === 401){
                 document.location.href = 'index.html';
               } else if (response.status === 500){
-                $scope.message = glocale.error_conexion;
+                $scope.message.push(glocale.error_conexion);
               }else {
-                $scope.message = response.data || glocale.error_conexion;
+                $scope.message.push(response.data || glocale.error_conexion);
               }
           });
   };
