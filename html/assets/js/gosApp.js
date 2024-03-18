@@ -90,7 +90,7 @@ app.controller('homeController', function ($scope, $http, $cookies) {
 });
 
 
-app.controller('loginCtrl',  function ($scope, $http, $cookies, $httpParamSerializer) {
+app.controller('loginCtrl',  function ($scope, $http, $cookies) {
   $scope.user='';
   $scope.pass='';
   $scope.message='';
@@ -103,10 +103,10 @@ app.controller('loginCtrl',  function ($scope, $http, $cookies, $httpParamSerial
         $http({
             method  : 'POST',
             url     : app.service_name+'/login/'+app.service_esquema,
-            data    : $httpParamSerializer({ user: $scope.user,
+            data    : { user: $scope.user,
                         passwd: $scope.pass,
-                        lang: blang }),
-            headers : {'Content-Type': 'application/x-www-form-urlencoded'}
+                        lang: blang },
+            headers : {'Content-Type': 'application/json'}
            }).then(function successCallback(response) {
               $scope.loading=false;
               $cookies.put(COOKIE_NAME,response.data.tokenid);
