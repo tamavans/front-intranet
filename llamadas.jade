@@ -63,16 +63,13 @@ block content
       thead
         tr
           th {{locale['llamadas_tipo_llamada']}}
-          th.hidden-xs {{locale['llamadas_tarifa']}}
           th.hidden-xs {{locale['llamadas_numLlamadas']}}
-          th.hidden-xs {{locale['llamadas_duracion']}}
-          th.visible-xs {{locale['llamadas_duracion_min']}}
+          th {{locale['llamadas_duracion']}}
           th.hidden-xs  {{locale['llamadas_importe']}} 
           th.visible-xs {{locale['llamadas_importe_min']}} 
       tbody
         tr(ng-repeat="item in resumen")
           td {{item.destino}}
-          td.hidden-xs {{item.tarifa}}
           td.hidden-xs {{item.numLlamadas}}
           td {{item.duracion}}
           td {{item.importe | number:2}} 
@@ -84,19 +81,14 @@ block content
         tr
           th {{locale['llamadas_numero']}}
           th.hidden-xs {{locale['llamadas_destino']}}
-          th.hidden-xs {{locale['llamadas_tarifa']}}
           th {{locale['llamadas_fecha']}}
           th.hidden-xs {{locale['llamadas_duracion']}}
-          th {{locale['llamadas_importe_min']}}
+          th.hidden-xs  {{locale['llamadas_importe']}} 
+          th.visible-xs {{locale['llamadas_importe_min']}} 
       tbody
         tr(ng-repeat="item in detalle")
           td {{item.numDestino}}
           td.hidden-xs {{item.destino}}
-          td.hidden-xs {{item.tarifa}}
           td {{item.fecha}}
           td.hidden-xs {{item.duracionLlamada}}
-          td {{item.importe | number:2}}              
-    
-      
-       
- 
+          td {{item.importe | number:2}}

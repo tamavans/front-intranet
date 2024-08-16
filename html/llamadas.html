@@ -118,10 +118,8 @@
           <thead>
             <tr>
               <th>{{locale['llamadas_tipo_llamada']}}</th>
-              <th class="hidden-xs">{{locale['llamadas_tarifa']}}</th>
               <th class="hidden-xs">{{locale['llamadas_numLlamadas']}}</th>
-              <th class="hidden-xs">{{locale['llamadas_duracion']}}</th>
-              <th class="visible-xs">{{locale['llamadas_duracion_min']}}</th>
+              <th>{{locale['llamadas_duracion']}}</th>
               <th class="hidden-xs"> {{locale['llamadas_importe']}} </th>
               <th class="visible-xs">{{locale['llamadas_importe_min']}} </th>
             </tr>
@@ -129,7 +127,6 @@
           <tbody>
             <tr ng-repeat="item in resumen">
               <td>{{item.destino}}</td>
-              <td class="hidden-xs">{{item.tarifa}}</td>
               <td class="hidden-xs">{{item.numLlamadas}}</td>
               <td>{{item.duracion}}</td>
               <td>{{item.importe | number:2}} </td>
@@ -142,20 +139,19 @@
             <tr>
               <th>{{locale['llamadas_numero']}}</th>
               <th class="hidden-xs">{{locale['llamadas_destino']}}</th>
-              <th class="hidden-xs">{{locale['llamadas_tarifa']}}</th>
               <th>{{locale['llamadas_fecha']}}</th>
               <th class="hidden-xs">{{locale['llamadas_duracion']}}</th>
-              <th>{{locale['llamadas_importe_min']}}</th>
+              <th class="hidden-xs"> {{locale['llamadas_importe']}} </th>
+              <th class="visible-xs">{{locale['llamadas_importe_min']}} </th>
             </tr>
           </thead>
           <tbody>
             <tr ng-repeat="item in detalle">
               <td>{{item.numDestino}}</td>
               <td class="hidden-xs">{{item.destino}}</td>
-              <td class="hidden-xs">{{item.tarifa}}</td>
               <td>{{item.fecha}}</td>
               <td class="hidden-xs">{{item.duracionLlamada}}</td>
-              <td>{{item.importe | number:2}}              </td>
+              <td>{{item.importe | number:2}}</td>
             </tr>
           </tbody>
         </table>
